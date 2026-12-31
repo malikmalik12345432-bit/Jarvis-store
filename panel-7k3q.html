@@ -1,0 +1,52 @@
+<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Panel</title>
+<style>body{font-family:sans-serif;background:#0b0f14;color:#e8f4ff;max-width:640px;margin:auto;padding:16px}button{background:#123a5a;color:#fff;border:1px solid #45c8ff;border-radius:10px;padding:12px 16px;margin:4px;font-size:16px}.card{border:1px solid #2a4a63;border-radius:12px;padding:12px;margin:10px 0}pre{white-space:pre-wrap;direction:ltr;text-align:left;overflow-wrap:anywhere}[hidden]{display:none}</style></head><body>
+<button id="in">Google سے داخل ہوں</button> <button id="out" hidden>Logout</button>
+<p id="msg"></p>
+<div id="menu" hidden><button id="own">مالک اکاؤنٹ</button><button id="test">ٹیسٹنگ</button></div>
+<div id="view"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyD4RzpHpexJyL8sUUeyoIM8q_8nBd9PrEg",authDomain:"jarvis-store-6a64b.firebaseapp.com",projectId:"jarvis-store-6a64b"});
+const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.appendChild(e);return e};
+const fail=e=>$("msg").textContent="مسئلہ: "+(e.code||e.message);
+$("in").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
+$("out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+  $("view").textContent="";$("menu").hidden=true;$("in").hidden=!!user;$("out").hidden=!user;
+  if(!user){$("msg").textContent="";return}
+  try{
+    const admin=await getDoc(doc(db,"admins",user.uid));
+    if(!admin.exists()){$("msg").textContent="اجازت نہیں۔ ID: "+user.uid;return}
+    $("msg").textContent="خوش آمدید "+user.email;$("menu").hidden=false;
+  }catch(e){fail(e)}
+});
+$("own").onclick=async()=>{
+  const v=$("view");v.textContent="";
+  try{
+    const ref=doc(db,"users",auth.currentUser.uid);
+    await setDoc(ref,{role:"owner",plan_tier:"lifetime",bypass_limits:true,updated:serverTimestamp()},{merge:true});
+    const d=(await getDoc(ref)).data();
+    el("pre","role: "+d.role+"\nplan: "+d.plan_tier+"\nbypass_limits: "+d.bypass_limits,v);
+  }catch(e){fail(e)}
+};
+async function testing(){
+  const v=$("view");v.textContent="";
+  try{
+    const list=(await getDocs(collection(db,"skills"))).docs.sort((a,b)=>!!a.data().ok-!!b.data().ok);
+    el("p",list.length+" skills",v);
+    for(const s of list){
+      const d=s.data(),c=el("div","",v);c.className="card";
+      el("b",(d.ok?"✅ منظور: ":"⏳ انتظار: ")+d.task,c);
+      let steps=d.steps;try{steps=JSON.parse(d.steps).map((x,i)=>(i+1)+". "+x.action+" "+x.value).join("\n")}catch{}
+      el("pre",steps,c);
+      const act=(label,fn)=>el("button",label,c).onclick=()=>confirm(label+"؟")&&fn().then(testing).catch(fail);
+      act(d.ok?"بند کریں":"منظور کریں",()=>updateDoc(s.ref,{ok:!d.ok}));
+      act("Delete",()=>deleteDoc(s.ref));
+    }
+  }catch(e){fail(e)}
+}
+$("test").onclick=testing;
+</script></body></html>
