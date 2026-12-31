@@ -1,76 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="JARVIS STORE — Apps, AI models, tools and ecosystem downloads.">
-  <title>JARVIS STORE — AI Ecosystem</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Store: اینڈرائیڈ وائس اسسٹنٹ ڈاؤن لوڈ کریں</title>
+<meta name="description" content="Jarvis Store: Download the Jarvis voice assistant APK for Android. Jarvis ایپ کا تازہ ورژن یہاں سے ڈاؤن لوڈ کریں۔">
+<link rel="canonical" href="https://malikmalik12345432-bit.github.io/Jarvis-store/">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#0d1b33;--soft:#52617d;--blue:#1757d6;--line:#cdd9ee;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1730;--card:#132242;--ink:#eaf1ff;--soft:#9fb0d0;--blue:#4c8dff;--line:#28406e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans Arabic",system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:32px 20px}
+header{text-align:center}
+.core{width:112px;height:112px;margin:0 auto 16px;border-radius:50%;border:2px solid var(--blue);
+ background:radial-gradient(circle,var(--blue) 0 22%,transparent 23% 36%,var(--blue) 37% 40%,transparent 41%),
+ repeating-conic-gradient(var(--line) 0 18deg,transparent 18deg 30deg)}
+h1{margin:0;font-size:2.2rem;font-weight:800}
+p{color:var(--soft);margin:6px 0}
+.btn{display:block;margin:22px 0 8px;padding:14px;border-radius:12px;background:var(--blue);color:#fff;text-align:center;font-weight:600;text-decoration:none}
+.btn[hidden]{display:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h2{font-size:1.2rem;margin:36px 0 8px}
+ol{padding-inline-start:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:var(--soft);margin:8px 0}
+a{color:var(--blue)}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Jarvis Store home"><span class="brand-mark">J</span><span>JARVIS<span class="brand-light"> STORE</span></span></a>
-    <nav class="desktop-nav">
-      <a href="#apps" data-en="Apps" data-ur="ایپس">Apps</a>
-      <a href="#models" data-en="AI Models" data-ur="اے آئی ماڈلز">AI Models</a>
-      <a href="#tools" data-en="Tools" data-ur="ٹولز">Tools</a>
-      <a href="#about" data-en="About" data-ur="تعارف">About</a>
-    </nav>
-    <div class="top-actions">
-      <button id="langToggle" class="language-btn" type="button">اردو</button>
-      <button id="adminOpen" class="btn btn-outline" type="button" data-en="Admin" data-ur="ایڈمن">Admin</button>
-      <button id="menuToggle" class="menu-btn" aria-label="Open menu">☰</button>
-    </div>
-  </header>
+<main>
+<header>
+ <div class="core" aria-hidden="true"></div>
+ <h1>Jarvis Store</h1>
+ <p>آپ کا آواز سے چلنے والا اسسٹنٹ، اینڈرائیڈ کے لیے</p>
+</header>
+<a class="btn" id="dl" hidden>Jarvis ڈاؤن لوڈ کریں</a>
+<p id="info" role="status">تازہ ورژن دیکھا جا رہا ہے…</p>
 
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span><span data-en="ONE ECOSYSTEM. UNLIMITED POSSIBILITIES." data-ur="ایک ایکوسسٹم، بے شمار امکانات۔">ONE ECOSYSTEM. UNLIMITED POSSIBILITIES.</span></div>
-        <h1 data-en="Your AI world.<br><em>One destination.</em>" data-ur="آپ کی اے آئی دنیا۔<br><em>ایک ہی منزل۔</em>">Your AI world.<br><em>One destination.</em></h1>
-        <p data-en="Discover Jarvis apps, AI models and powerful tools — all in one connected ecosystem." data-ur="Jarvis ایپس، اے آئی ماڈلز اور طاقتور ٹولز — سب ایک مربوط ایکوسسٹم میں۔">Discover Jarvis apps, AI models and powerful tools — all in one connected ecosystem.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#apps" data-en="Explore Store ↗" data-ur="اسٹور دیکھیں ↗">Explore Store ↗</a><a class="text-link" href="#about" data-en="Discover the ecosystem" data-ur="ایکوسسٹم کے بارے میں">Discover the ecosystem</a></div>
-        <div class="hero-stats"><div><strong>01</strong><span data-en="Connected ecosystem" data-ur="مربوط ایکوسسٹم">Connected ecosystem</span></div><div><strong>∞</strong><span data-en="Room to expand" data-ur="مزید توسیع کی گنجائش">Room to expand</span></div><div><strong>24/7</strong><span data-en="Access to downloads" data-ur="ڈاؤن لوڈ تک رسائی">Access to downloads</span></div></div>
-      </div>
-      <div class="hero-visual" aria-label="Jarvis technology illustration">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-        <div class="core"><div class="core-inner"><span>J</span><small>JARVIS AI</small></div></div>
-        <div class="float-card card-app"><span class="mini-icon">▣</span><div><b>APPS</b><small>Mobile · Desktop</small></div></div>
-        <div class="float-card card-model"><span class="mini-icon">◈</span><div><b>MODELS</b><small>AI · Local · Cloud</small></div></div>
-        <div class="float-card card-tools"><span class="mini-icon">⌘</span><div><b>TOOLS</b><small>Plugins · Extensions</small></div></div>
-        <div class="visual-caption">INTELLIGENCE, CONNECTED.</div>
-      </div>
-    </section>
+<h2>انسٹال کیسے کریں</h2>
+<ol>
+ <li>اوپر والے بٹن سے APK ڈاؤن لوڈ کریں۔</li>
+ <li>فائل کھولیں۔ فون پوچھے تو اپنے براؤزر کو انسٹال کی اجازت دیں۔</li>
+ <li>"Install" دبائیں۔</li>
+</ol>
 
-    <section class="section store-section" id="apps">
-      <div class="section-heading"><div><div class="eyebrow" data-en="THE COLLECTION" data-ur="مجموعہ">THE COLLECTION</div><h2 data-en="Explore the <em>store.</em>" data-ur="اسٹور <em>دریافت کریں۔</em>">Explore the <em>store.</em></h2></div><p data-en="Find the right Jarvis experience for every device and workflow." data-ur="ہر ڈیوائس اور کام کے لیے مناسب Jarvis تجربہ تلاش کریں۔">Find the right Jarvis experience for every device and workflow.</p></div>
-      <div class="filter-row"><div class="filter-tabs" role="group" aria-label="Filter store"><button class="filter active" data-filter="all" data-en="All items" data-ur="تمام">All items</button><button class="filter" data-filter="app" data-en="Apps" data-ur="ایپس">Apps</button><button class="filter" data-filter="model" data-en="AI Models" data-ur="اے آئی ماڈلز">AI Models</button><button class="filter" data-filter="tool" data-en="Tools" data-ur="ٹولز">Tools</button></div><span class="results-label" id="resultCount">Featured collection</span></div>
-      <div class="product-grid" id="productGrid">
-        <article class="product-card featured" data-kind="app"><div class="product-art art-jarvis"><span class="art-symbol">J</span><span class="art-tag">CORE APP</span></div><div class="product-info"><div class="product-meta"><span>ANDROID</span><span class="status">Coming soon</span></div><h3>Jarvis Assistant</h3><p>Your central voice-first AI assistant for everyday tasks and connected tools.</p><button class="card-link" data-en="Details unavailable yet ↗" data-ur="تفصیلات جلد دستیاب ہوں گی ↗">Details unavailable yet ↗</button></div></article>
-        <article class="product-card" data-kind="app"><div class="product-art art-notes"><span class="art-symbol">▤</span><span class="art-tag">COMPANION</span></div><div class="product-info"><div class="product-meta"><span>ANDROID</span><span class="status">Planned</span></div><h3>Jarvis Notepad</h3><p>Notes and personal local knowledge, designed to work with the Jarvis ecosystem.</p><button class="card-link" data-en="Coming to the store ↗" data-ur="اسٹور پر جلد آرہا ہے ↗">Coming to the store ↗</button></div></article>
-        <article class="product-card" data-kind="tool"><div class="product-art art-bridge"><span class="art-symbol">⌘</span><span class="art-tag">INTEGRATION</span></div><div class="product-info"><div class="product-meta"><span>PC / MOBILE</span><span class="status">Planned</span></div><h3>Jarvis Bridge</h3><p>A shared connection layer for pairing devices and enabling approved integrations.</p><button class="card-link" data-en="Coming to the store ↗" data-ur="اسٹور پر جلد آرہا ہے ↗">Coming to the store ↗</button></div></article>
-      </div>
-      <div class="empty-state" id="emptyState" hidden>No published items match this filter.</div>
-    </section>
+<h2>تمام اپڈیٹس</h2>
+<div id="list"></div>
+</main>
+<script>
+const REPO = "malikmalik12345432-bit/Jarvis-store";
 
-    <section class="feature-band section" id="models"><div class="feature-icon">◈</div><div><div class="eyebrow" data-en="MODEL LIBRARY" data-ur="ماڈل لائبریری">MODEL LIBRARY</div><h2 data-en="Bring your own <em>intelligence.</em>" data-ur="اپنی <em>ذہانت</em> شامل کریں۔">Bring your own <em>intelligence.</em></h2><p data-en="A home for Jarvis-compatible AI models, model packages and release notes. Published files will appear here once the private admin area is configured." data-ur="Jarvis کے موافق اے آئی ماڈلز، ماڈل پیکجز اور ریلیز نوٹس کے لیے جگہ۔ نجی ایڈمن ایریا سیٹ اپ ہونے کے بعد شائع شدہ فائلیں یہاں نظر آئیں گی۔">A home for Jarvis-compatible AI models, model packages and release notes. Published files will appear here once the private admin area is configured.</p></div><a href="#tools" class="btn btn-outline" data-en="Explore tools ↓" data-ur="ٹولز دیکھیں ↓">Explore tools ↓</a></section>
+const $ = id => document.getElementById(id);
+const apkOf = r => r.assets.find(a => a.name.toLowerCase().endsWith(".apk"));
+const date = d => new Date(d).toLocaleDateString("ur-PK", {day:"numeric", month:"long", year:"numeric"});
 
-    <section class="section tools-section" id="tools"><div class="section-heading"><div><div class="eyebrow" data-en="EXTEND JARVIS" data-ur="JARVIS کو وسعت دیں">EXTEND JARVIS</div><h2 data-en="Tools that work <em>together.</em>" data-ur="ایسے ٹولز جو <em>ساتھ چلیں۔</em>">Tools that work <em>together.</em></h2></div><p data-en="A growing library for plugins, extensions and ecosystem integrations." data-ur="پلگ اِنز، ایکسٹینشنز اور ایکوسسٹم انٹیگریشنز کی بڑھتی ہوئی لائبریری۔">A growing library for plugins, extensions and ecosystem integrations.</p></div><div class="tool-pills"><span>VOICE & AUDIO</span><span>PC CONTROL</span><span>WORKFLOWS</span><span>MEDIA TOOLS</span><span>DEVELOPER API</span><span>INTEGRATIONS</span></div></section>
-
-    <section class="cta-section section" id="about"><div class="cta-panel"><div class="eyebrow" data-en="BUILT TO GROW" data-ur="ترقی کے لیے تیار">BUILT TO GROW</div><h2 data-en="One store. A whole <em>ecosystem.</em>" data-ur="ایک اسٹور۔ مکمل <em>ایکوسسٹم۔</em>">One store. A whole <em>ecosystem.</em></h2><p data-en="Jarvis Store is the central destination for official apps, models and tools as the ecosystem grows." data-ur="Jarvis Store، ایکوسسٹم کی ترقی کے ساتھ آفیشل ایپس، ماڈلز اور ٹولز کی مرکزی منزل ہے۔">Jarvis Store is the central destination for official apps, models and tools as the ecosystem grows.</p><a href="#home" class="btn btn-primary" data-en="Back to top ↑" data-ur="اوپر جائیں ↑">Back to top ↑</a><div class="cta-glow"></div></div></section>
-  </main>
-
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">J</span><span>JARVIS<span class="brand-light"> STORE</span></span></a><span>© <span id="year"></span> JARVIS STORE. <span data-en="Built for the ecosystem." data-ur="ایکوسسٹم کے لیے بنایا گیا۔">Built for the ecosystem.</span></span><a href="mailto:support@example.com">Support</a></footer>
-
-  <dialog id="adminDialog" class="admin-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div id="loginView"><div class="eyebrow">PRIVATE AREA</div><h2>Admin <em>access.</em></h2><p class="muted">Sign in with the administrator account configured in Supabase.</p><label>Email<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></label><button id="loginBtn" class="btn btn-primary full" type="button">Sign in</button><p id="authMessage" class="form-message" role="status"></p></div>
-    <div id="adminView" hidden><div class="eyebrow">CONTROL CENTER</div><h2>Store <em>manager.</em></h2><p class="muted" id="adminUser"></p><div class="admin-actions"><button id="logoutBtn" class="btn btn-outline" type="button">Sign out</button></div><form id="uploadForm" class="upload-form"><label>Item name<input id="itemName" required maxlength="90" placeholder="Jarvis Assistant"></label><label>Category<select id="itemKind"><option value="app">App</option><option value="model">AI Model</option><option value="tool">Tool / Plugin</option></select></label><label>Description<textarea id="itemDescription" required maxlength="500" rows="3" placeholder="Describe this release..."></textarea></label><label>Version<input id="itemVersion" placeholder="1.0.0" maxlength="30"></label><label>Release file<input id="itemFile" type="file" required></label><label class="check-label"><input id="itemPublished" type="checkbox" checked> Publish immediately</label><button class="btn btn-primary full" type="submit">Upload & save item</button><p id="uploadMessage" class="form-message" role="status"></p></form><div class="admin-list"><h3>Published items</h3><div id="adminItems">Connect Supabase to load items.</div></div></div>
-  </dialog>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
-</body></html>
+async function load(){
+  try{
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`);
+    if(!res.ok) throw new Error(res.status);
+    const list = (await res.json()).filter(r => !r.draft && !r.prerelease && apkOf(r))
+      .sort((a,b) => new Date(b.published_at) - new Date(a.published_at));
+    if(!list.length){ $("info").textContent = "ابھی کوئی ورژن ریلیز نہیں ہوا۔"; return; }
+    const top = list[0], apk = apkOf(top);
+    $("dl").href = apk.browser_download_url;
+    $("dl").hidden = false;
+    $("info").textContent = `ورژن ${top.tag_name}، ${(apk.size/1048576).toFixed(1)} MB، ${date(top.published_at)}`;
+    list.forEach((r,i) => {
+      const d = document.createElement("details");
+      d.open = i === 0;
+      const s = document.createElement("summary");
+      s.textContent = `${r.tag_name}، ${date(r.published_at)}`;
+      const notes = document.createElement("pre");
+      notes.dir = "auto";
+      notes.textContent = r.body || "اس ورژن کی تفصیل نہیں لکھی گئی۔";
+      const a = document.createElement("a");
+      a.href = apkOf(r).browser_download_url;
+      a.textContent = "یہ ورژن ڈاؤن لوڈ کریں";
+      d.append(s, notes, a);
+      $("list").append(d);
+    });
+  }catch(e){
+    $("info").textContent = "ورژن لوڈ نہیں ہو سکا۔ ";
+    const a = document.createElement("a");
+    a.href = `https://github.com/${REPO}/releases`;
+    a.textContent = "GitHub پر ریلیز دیکھیں";
+    $("info").append(a);
+  }
+}
+load();
+</script>
+</body>
+</html>
